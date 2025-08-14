@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <body>
+    <h2>/api/identify Test</h2>
+    <form id="form" enctype="multipart/form-data">
+      <input type="file" name="image" id="image" accept="image/*" required />
+      <label>
+        <input type="checkbox" name="only_enrolled" id="only_enrolled" checked>
+        only_enrolled
+      </label>
+      <button type="submit">Identify</button>
+    </form>
+
+    <h3>Response</h3>
+    <pre id="out"></pre>
+
+    <script>
+      document.getElementById("form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = new FormData();
+        fd.append("image", document.getElementById("image").files[0]);
+        fd.append("only_enrolled", document.getElementById("only_enrolled").checked ? "true" : "false");
+
+        const res = await fetch("/api/identify", { method: "POST", body: fd });
+        const json = await res.json();
+        document.getElementById("out").textContent = JSON.stringify(json, null, 2);
+      });
+    </script>
+  </body>
+</html>
